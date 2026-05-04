@@ -1,0 +1,225 @@
+@import "tailwindcss";
+@import "./styles/masks.css";
+@import "./styles/animations.css";
+
+:root {
+  /* @colorThemes/lightTheme/grayNavyBlue */
+  --background: #080808;
+  --card: #171717;
+  --foreground: #ffffffe6;
+  --primary-cta: #e6e6e6;
+  --primary-cta-text: #080808;
+  --secondary-cta: #171717;
+  --secondary-cta-text: #ffffffe6;
+  --accent: #737373;
+  --background-accent: #737373;
+
+  /* @layout/border-radius/rounded */
+  --radius: 1.5rem;
+
+  /* @layout/content-width/medium */
+  --width-content-width: clamp(40rem, 72.5vw, 100rem);
+
+  /* @utilities/masks */
+  --vw-1_5: 1.5vw;
+  --width-x-padding-mask-fade: 5vw;
+
+  /* @layout/carousel */
+  --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
+  --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
+  --width-carousel-item-2: calc(var(--width-content-width) / 2 - var(--vw-1_5) / 2);
+  --width-carousel-item-3: calc(var(--width-content-width) / 3 - var(--vw-1_5) / 3 * 2);
+  --width-carousel-item-4: calc(var(--width-content-width) / 4 - var(--vw-1_5) / 4 * 3);
+
+  /* @typography/text-sizing/medium */
+  --text-2xs: clamp(0.465rem, 0.64vw, 0.7rem);
+  --text-xs: clamp(0.54rem, 0.74vw, 0.8rem);
+  --text-sm: clamp(0.615rem, 0.85vw, 0.9rem);
+  --text-base: clamp(0.69rem, 0.95vw, 1rem);
+  --text-lg: clamp(0.75rem, 1.03vw, 1.1rem);
+  --text-xl: clamp(0.825rem, 1.14vw, 1.2rem);
+  --text-2xl: clamp(0.975rem, 1.35vw, 1.45rem);
+  --text-3xl: clamp(1.2rem, 1.66vw, 1.8rem);
+  --text-4xl: clamp(1.5rem, 2.07vw, 2.25rem);
+  --text-5xl: clamp(2.025rem, 2.85vw, 3.1rem);
+  --text-6xl: clamp(2.475rem, 3.42vw, 3.75rem);
+  --text-7xl: clamp(3rem, 4.14vw, 4.5rem);
+  --text-8xl: clamp(3.5rem, 4.66vw, 5rem);
+  --text-9xl: clamp(4rem, 5.18vw, 5.5rem);
+}
+
+/* @typography/text-sizing/medium (mobile) */
+@media (max-width: 768px) {
+  :root {
+    --text-2xs: 2.5vw;
+    --text-xs: 2.75vw;
+    --text-sm: 3vw;
+    --text-base: 3.25vw;
+    --text-lg: 3.5vw;
+    --text-xl: 4.25vw;
+    --text-2xl: 5vw;
+    --text-3xl: 6vw;
+    --text-4xl: 7vw;
+    --text-5xl: 7.5vw;
+    --text-6xl: 8.5vw;
+    --text-7xl: 10vw;
+    --text-8xl: 12vw;
+    --text-9xl: 14vw;
+    --width-content-width: 80vw;
+    --width-carousel-padding: calc((100vw - var(--width-content-width)) / 2 + 1px - 1rem);
+    --width-carousel-padding-controls: calc((100vw - var(--width-content-width)) / 2 + 1px);
+    --width-carousel-item-2: var(--width-content-width);
+    --width-carousel-item-3: var(--width-content-width);
+    --width-carousel-item-4: var(--width-content-width);
+  }
+}
+
+@theme inline {
+  /* Colors */
+  --color-background: var(--background);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-primary-cta: var(--primary-cta);
+  --color-primary-cta-text: var(--primary-cta-text);
+  --color-secondary-cta: var(--secondary-cta);
+  --color-secondary-cta-text: var(--secondary-cta-text);
+  --color-accent: var(--accent);
+  --color-background-accent: var(--background-accent);
+
+  /* Fonts */
+  --font-sans: "Inter", sans-serif;
+  --font-tight: "Inter Tight", sans-serif;
+  --font-mono: monospace;
+
+  /* Border Radius */
+  --radius: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  /* Width */
+  --width-content-width: var(--width-content-width);
+  --width-carousel-padding: var(--width-carousel-padding);
+  --width-carousel-padding-controls: var(--width-carousel-padding-controls);
+  --width-carousel-item-2: var(--width-carousel-item-2);
+  --width-carousel-item-3: var(--width-carousel-item-3);
+  --width-carousel-item-4: var(--width-carousel-item-4);
+
+  /* Typography */
+  --text-2xs: var(--text-2xs);
+  --text-xs: var(--text-xs);
+  --text-sm: var(--text-sm);
+  --text-base: var(--text-base);
+  --text-lg: var(--text-lg);
+  --text-xl: var(--text-xl);
+  --text-2xl: var(--text-2xl);
+  --text-3xl: var(--text-3xl);
+  --text-4xl: var(--text-4xl);
+  --text-5xl: var(--text-5xl);
+  --text-6xl: var(--text-6xl);
+  --text-7xl: var(--text-7xl);
+  --text-8xl: var(--text-8xl);
+  --text-9xl: var(--text-9xl);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 1) rgba(255, 255, 255, 0);
+}
+
+html {
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+
+body {
+  margin: 0;
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: "Inter Tight", sans-serif;
+  position: relative;
+  min-height: 100vh;
+  overscroll-behavior: none;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: "Inter Tight", sans-serif;
+}
+
+.card {
+  backdrop-filter: blur(6px);
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-card) 50%, transparent), color-mix(in srgb, var(--color-card) 30%, transparent));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border: 1px solid var(--color-card);
+}
+
+.card-navigation {
+  backdrop-filter: blur(6px);
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-card) 75%, transparent), color-mix(in srgb, var(--color-card) 40%, transparent));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border: 1px solid var(--color-card);
+}
+
+.primary-button {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background-color: rgba(255, 255, 255, 0.025);
+  color: white;
+  box-shadow: inset 0 0 1vw rgba(255, 255, 255, 0.1);
+}
+
+.primary-button-dot {
+  background: var(--color-primary-cta);
+  box-shadow: color-mix(in srgb, var(--color-background) 20%, transparent) 0px 3px 1px 0px inset;
+}
+
+.secondary-button {
+  /* @buttons/secondary-button-styles/glass */
+  backdrop-filter: blur(8px);
+  background: linear-gradient(to bottom right, color-mix(in srgb, var(--color-secondary-cta) 80%, transparent), var(--color-secondary-cta));
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  border: 1px solid var(--color-secondary-cta);
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.active-dot {
+  background-color: #4de134;
+  animation: pulsate 1.5s infinite;
+}
+
+@keyframes pulsate {
+  0% {
+    box-shadow: 0 0 0 0 rgba(77, 225, 52, 0.7);
+    transform: scale(0.9);
+  }
+  50% {
+    transform: scale(1);
+  }
+  100% {
+    box-shadow: 0 0 20px 10px rgba(77, 225, 52, 0);
+    transform: scale(0.9);
+  }
+}
+
+.inner-glow {
+  box-shadow: inset 0 0 10vw rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 768px) {
+  .inner-glow {
+    box-shadow: inset 0 0 20vw rgba(255, 255, 255, 0.1);
+  }
+}
